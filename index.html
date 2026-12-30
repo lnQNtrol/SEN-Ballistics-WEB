@@ -7,70 +7,99 @@
 <meta name="description" content="SEN is a new app and field kit for precision airgun shooters. This is only its shadow.">
 <meta property="og:title" content="SEN sneak peek">
 <meta property="og:description" content="A new app and field kit for precision airgun shooters. This is only its shadow.">
-<meta name="theme-color" content="#cfd766">
+<meta name="theme-color" content="#121417">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--ink:#16210f;--sun:#cfd766;--shade:#1f2e18;--pale:#eef0c4;--poppy:#f4472b}
+:root{color-scheme:dark;--ink:#f3f0e8;--sun:#22262c;--shade:#121417;--pale:#f3f0e8;--poppy:#ffb21a;--dark:#121417}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--sun);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{background:var(--sun);color:var(--ink);font:400 clamp(17px,min(1.2vw,1.8svh),27px)/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2{font-stretch:112%;font-weight:750;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(36px,5.6vw,76px)}
-h2{font-size:clamp(30px,3.6vw,50px)}
+h1{font-size:clamp(36px,min(5.6vw,8.4svh),150px)}
+h2{font-size:clamp(30px,min(3.6vw,5.6svh),84px)}
 p{max-width:36em;text-wrap:pretty}
 svg{display:block}
 .pad{padding-inline:max(5vw,20px)}
 
-.hero{position:relative;min-height:max(660px,100svh);overflow:hidden;isolation:isolate}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero header{padding-top:26px;font-size:30px;font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1}
-.hero .say{padding-top:clamp(36px,11vh,130px)}
+.hero{position:relative;height:max(620px,100svh);overflow:hidden;isolation:isolate;container-type:size;background:linear-gradient(#4a515c,#333943 55%,#22262c)}
+@media(orientation:landscape){.hero{height:max(400px,100svh)}}
+.hero>svg,.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero>svg{left:auto;width:auto;aspect-ratio:1.6;max-width:none;overflow:visible}
+.hero h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*90ms)}
+.hero p{animation:rise .9s .75s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{transform:translateY(46px) rotate(3deg);opacity:0}}
+.cloud{animation:cloud 21s linear infinite}
+@keyframes cloud{from{transform:translateX(-1800px)}to{transform:translateX(2100px)}}
+#still{position:absolute;right:max(5vw,20px);top:20px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:none;color:var(--ink);font:600 14px Archivo,Arial,sans-serif;cursor:pointer}
+#still:hover{background:var(--ink);color:var(--sun)}
+:focus-visible{outline:3px solid #5cc8ff;outline-offset:3px}
+.hero header{padding-top:26px;font-size:clamp(30px,3.2svh,46px);font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1}
+.hero .say{padding-top:clamp(20px,10svh,170px)}
 .hero h1{max-width:10.5em}
-.hero p{margin-top:20px;font-size:clamp(17px,1.5vw,20px);max-width:25em;font-weight:500}
-#cast{transform-box:view-box;transform-origin:1180px 1000px;animation:sun 26s ease-in-out infinite alternate}
-@keyframes sun{from{transform:skewX(9deg)}to{transform:skewX(25deg)}}
+.hero p{margin-top:20px;font-size:clamp(17px,min(1.5vw,2.2svh),32px);max-width:25em;font-weight:500}
+#cast{transform-box:view-box;transform-origin:1180px 1000px;animation:sun 13s ease-in-out infinite alternate}
+@keyframes sun{from{transform:skewX(4deg)}to{transform:skewX(17deg)}}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--shade);color:var(--pale)}
 .two article{display:flex;flex-direction:column}
-.two svg{width:100%;height:clamp(340px,44vw,620px)}
+.two svg{width:100%;height:clamp(300px,min(39vw,78svh),1300px);overflow:visible}
+.two div{position:relative;background:var(--shade);flex:1}
 .two div{padding:clamp(26px,3.4vw,52px) max(5vw,20px) clamp(44px,5vw,76px)}
 .two article+article div{padding-left:clamp(20px,3.4vw,52px)}
 .two p{margin-top:14px;max-width:27em}
-.air path{stroke-dasharray:150 60;animation:blow 7s linear infinite}
+.two article{overflow:hidden}
+.air path{stroke-dasharray:150 60;animation:blow 4s linear infinite}
 @keyframes blow{to{stroke-dashoffset:-420}}
+.phone{transform-box:view-box;transform-origin:400px 620px;animation:tilt 9s ease-in-out infinite alternate}
+@keyframes tilt{from{transform:rotate(-5deg) translateY(14px)}to{transform:rotate(5deg) translateY(-14px)}}
+.sunball{animation:set 15s ease-in-out infinite alternate}
+@keyframes set{from{transform:translate(40px,-190px)}to{transform:translate(-190px,130px)}}
+.dusk{animation:dusk 15s ease-in-out infinite alternate}
+@keyframes dusk{from{opacity:0}60%{opacity:.15}to{opacity:.85}}
+.gust path{stroke-dasharray:170 2700;stroke-dashoffset:170;animation:gust 11s linear infinite}
+.gust path:nth-child(2){animation-duration:8.5s;animation-delay:-3.4s}.gust path:nth-child(3){animation-duration:13s;animation-delay:-7s}.gust path:nth-child(4){animation-duration:9.6s;animation-delay:-5.6s}
+@keyframes gust{to{stroke-dashoffset:-2700}}
+.up{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}.up.off{transform:translateY(60px);opacity:0}
 
-.name{padding-block:clamp(56px,8vw,120px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,100px);align-items:end}
-.name b{font-size:clamp(110px,25vw,370px);font-weight:850;font-stretch:125%;line-height:.72;letter-spacing:-.05em;position:relative;padding-bottom:.02em}
-.name p{font-size:clamp(20px,2.2vw,30px);line-height:1.3;font-weight:500;max-width:17em}
+.name{overflow:hidden;--w:clamp(110px,min(25vw,46svh),700px);padding-block:clamp(56px,min(8vw,12svh),170px) calc(var(--w)*.68);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,100px);align-items:end}
+.name b{font-size:var(--w);font-weight:850;font-stretch:125%;line-height:.72;letter-spacing:-.05em;position:relative}
+.name b i{position:absolute;left:0;bottom:0;font-style:normal;color:#0d0f11;transform-origin:0 100%;animation:long 11s ease-in-out infinite alternate}
+.name b em{position:relative;font-style:normal}
+@keyframes long{from{transform:skewX(-38deg) scaleY(-.75)}to{transform:skewX(34deg) scaleY(-.75)}}
+.name p{font-size:clamp(20px,min(2.2vw,3.4svh),50px);line-height:1.3;font-weight:500;max-width:17em}
 
-.end{background:var(--poppy);padding-block:clamp(48px,7vw,100px) 28px}
-.end p{margin-top:14px;font-size:19px;font-weight:500}
-.end small{display:block;margin-top:clamp(48px,7vw,96px);font-size:14px;font-weight:500}
+.end{position:relative;overflow:hidden;isolation:isolate}
+.end svg{position:absolute;z-index:-1;height:150%;width:auto;top:4%;left:0;animation:pass 17s linear infinite}
+@keyframes pass{from{transform:translateX(-60vw)}to{transform:translateX(110vw)}}
+.end{background:var(--poppy);color:var(--dark);padding-block:clamp(48px,7vw,100px) 28px}
+.end p{margin-top:14px;font-size:1.1em;font-weight:500}
+.end small{display:block;margin-top:clamp(48px,7vw,96px);font-size:max(14px,.8em);font-weight:500}
 
 @media(max-width:760px){
  .two,.name{grid-template-columns:minmax(0,1fr)}
- .two svg{height:92vw}
+ .two svg{height:min(78vw,88svh)}
  .two div,.two article+article div{padding-inline:20px}
+ .name{gap:33vw;padding-bottom:56px}
  .name b{font-size:38vw}
 }
-@media(max-aspect-ratio:1/1){
+@container(max-aspect-ratio:3/2){
  #place{transform-box:view-box;transform-origin:1180px 1000px;transform:translate(225px,0) scale(.5)}
  #cast{animation-name:sun-tall}
 }
-@keyframes sun-tall{from{transform:skewX(3deg)}to{transform:skewX(14deg)}}
-@media(prefers-reduced-motion:reduce){#cast,.air path{animation:none}#cast{transform:skewX(12deg)}}
+@keyframes sun-tall{from{transform:skewX(-7deg)}to{transform:skewX(15deg)}}
+html.still *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,.hero h1 span{animation:none!important;transition:none!important}#cast{transform:skewX(12deg)}.gust,.end svg{display:none}.dusk{opacity:.3}.name b i{transform:skewX(-30deg) scaleY(-.75)}}
 </style>
 </head>
 <body>
 
 <section class="hero">
- <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+ <svg viewBox="0 0 1600 1000" aria-hidden="true">
   <defs>
-   <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dc70"/><stop offset=".55" stop-color="#bccb52"/><stop offset="1" stop-color="#93ae3c"/></linearGradient>
-   <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="0" y1="1000" x2="0" y2="60"><stop offset="0" stop-color="#2f4a22"/><stop offset="1" stop-color="#6b8636"/></linearGradient>
+   <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="0" y1="1000" x2="0" y2="60"><stop offset="0" stop-color="#08090b"/><stop offset="1" stop-color="#1c1f24"/></linearGradient>
+   <radialGradient id="cl"><stop offset="0" stop-color="#0a0b0e" stop-opacity=".5"/><stop offset=".6" stop-color="#0a0b0e" stop-opacity=".3"/><stop offset="1" stop-color="#0a0b0e" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="1600" height="1000" fill="url(#g)"/>
-  <g id="place"><g id="cast" fill="url(#s)" stroke="url(#s)" stroke-linecap="round">
+  <g id="place"><g id="cast" fill="url(#s)" stroke="url(#s)"><g id="shape" stroke-linecap="round">
    <path d="M1172 560 1000 1040M1188 560l172 480M1180 560l26 480" stroke-width="20" fill="none"/>
    <path d="M1168 420h24v160h-24zM1150 545h60v44h-60z" stroke="none"/>
    <rect x="1096" y="322" width="168" height="112" rx="16" stroke="none"/>
@@ -78,12 +107,14 @@ svg{display:block}
    <path d="M1150 222h60v100h-60z" stroke="none"/>
    <path d="M1128 200h104M1128 112h104" stroke-width="22"/>
    <path d="M1136 112v88M1165 112v88M1195 112v88M1224 112v88" stroke-width="9"/>
-  </g></g>
-  <g id="grass" fill="none" stroke-linecap="round"></g>
+  </g></g></g>
+  <g class="cloud"><ellipse cx="0" cy="560" rx="620" ry="250" fill="url(#cl)"/></g>
  </svg>
+ <canvas id="grass" aria-hidden="true"></canvas>
  <header class="pad">SEN</header>
+ <button id="still" type="button" hidden>Pause motion</button>
  <div class="say pad">
-  <h1>Something new is standing in the wind.</h1>
+  <h1><span style="--i:0">Something</span> <span style="--i:1">new</span> <span style="--i:2">is</span> <span style="--i:3">standing</span> <span style="--i:4">in</span> <span style="--i:5">the</span> <span style="--i:6">wind.</span></h1>
   <p>SEN is an app and field kit for precision airgun shooters. For now, you only get to see its shadow.</p>
  </div>
 </section>
@@ -91,38 +122,41 @@ svg{display:block}
 <main>
 <section class="two">
  <article>
-  <svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A phone lying in grass, its screen showing only lines of moving air">
+  <svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A phone lying in grass, its screen showing only lines of moving air">
    <defs>
-    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fab3b"/><stop offset="1" stop-color="#5f7f31"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a515c"/><stop offset="1" stop-color="#22262c"/></linearGradient>
     <clipPath id="c"><rect x="252" y="82" width="296" height="640" rx="34"/></clipPath>
    </defs>
-   <rect width="800" height="620" fill="url(#a)"/>
-   <g transform="rotate(14 400 380)">
-    <path d="M240 118 60 330v500h460l40-60z" fill="#34502a"/>
-    <rect x="238" y="68" width="324" height="668" rx="48" fill="#0f160b"/>
-    <path d="M286 69.5h228a46 46 0 0 1 46 46V640" fill="none" stroke="#e9ee9a" stroke-width="3"/>
-    <rect x="252" y="82" width="296" height="640" rx="34" fill="#1d2a17"/>
+   <rect x="-1600" y="-400" width="4000" height="1100" fill="url(#a)"/>
+   <g class="phone"><g transform="rotate(14 400 380)">
+    <path d="M240 118 60 330v500h460l40-60z" fill="#0d0f11"/>
+    <rect x="238" y="68" width="324" height="668" rx="48" fill="#08090b"/>
+    <path d="M286 69.5h228a46 46 0 0 1 46 46V640" fill="none" stroke="#f3f0e8" stroke-width="3"/>
+    <rect x="252" y="82" width="296" height="640" rx="34" fill="#121417"/>
     <g class="air" clip-path="url(#c)" fill="none" stroke-width="5" stroke-linecap="round">
-     <path stroke="#5d7a3a" d="M230 170c90-40 150 40 340-10"/><path stroke="#8fab3b" d="M230 225c100-30 150 50 340 0"/>
-     <path stroke="#cfd766" d="M230 280c110-20 140 60 340 14"/><path stroke="#eef0c4" d="M230 335c110-10 140 64 340 26"/>
-     <path stroke="#cfd766" d="M230 390c110 0 150 60 340 36"/><path stroke="#8fab3b" d="M230 445c110 10 150 50 340 44"/>
-     <path stroke="#5d7a3a" d="M230 500c110 20 150 40 340 50"/>
+     <path stroke="#2c5a73" d="M230 170c90-40 150 40 340-10"/><path stroke="#3d8fb8" d="M230 225c100-30 150 50 340 0"/>
+     <path stroke="#5cc8ff" d="M230 280c110-20 140 60 340 14"/><path stroke="#c9ecff" d="M230 335c110-10 140 64 340 26"/>
+     <path stroke="#5cc8ff" d="M230 390c110 0 150 60 340 36"/><path stroke="#3d8fb8" d="M230 445c110 10 150 50 340 44"/>
+     <path stroke="#2c5a73" d="M230 500c110 20 150 40 340 50"/>
     </g>
-    <circle cx="430" cy="372" r="13" fill="#f4472b"/>
-   </g>
+    <circle id="dot" cx="430" cy="372" r="13" fill="#ffb21a"/>
+   </g></g>
   </svg>
   <div><h2>An app you'll want in your pocket</h2><p>Made for the range, in real weather, with one hand free. We'll show you the screen when it's ready.</p></div>
  </article>
  <article>
-  <svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The top of a small weather station in silhouette against a low sun">
+  <svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The top of a small weather station in silhouette against a low sun">
    <defs>
-    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#f58a4b"/></linearGradient>
-    <linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10180b"/><stop offset="1" stop-color="#2b3d20"/></linearGradient>
+    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a404a"/><stop offset="1" stop-color="#ffb21a"/></linearGradient>
+    <linearGradient id="k2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121417"/><stop offset="1" stop-color="#8a5a10"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08090b"/><stop offset="1" stop-color="#22262c"/></linearGradient>
    </defs>
-   <rect width="800" height="620" fill="url(#k)"/>
-   <circle cx="610" cy="330" r="120" fill="#fff0b0"/>
-   <path d="M0 470c160-70 280-60 420-20s260 20 380-30v200H0z" fill="#c9683a"/>
-   <path d="M0 540c180-50 330-20 480 0s220 0 320-26v106H0z" fill="#5a4a26"/>
+   <rect x="-1600" width="4000" height="620" fill="url(#k)"/>
+   <rect x="-1600" y="-400" width="4000" height="401" fill="#3a404a"/>
+   <g class="dusk"><rect x="-1600" width="4000" height="620" fill="url(#k2)"/><rect x="-1600" y="-400" width="4000" height="401" fill="#121417"/></g>
+   <circle class="sunball" cx="610" cy="330" r="120" fill="#ffdf9a"/>
+   <path d="M-1600 470c200-60 380 40 640 10s720 95 960-10c160-70 280-60 420-20s260 20 380-30c300-90 500 60 800 20s500-40 800-10v400H-1600z" fill="#4a3f2c"/>
+   <path d="M-1600 560c300-40 600 30 900 0s500 35 700-20c180-50 330-20 480 0s220 0 320-26c300-60 600 50 900 20s400-20 700 0v300H-1600z" fill="#22262c"/>
    <g fill="url(#m)">
     <rect x="270" y="92" width="230" height="34" rx="15"/>
     <path d="M290 120h15v112h-15zM344 120h15v112h-15zM411 120h15v112h-15zM465 120h15v112h-15z"/>
@@ -131,19 +165,24 @@ svg{display:block}
     <rect x="254" y="282" width="262" height="26" rx="13"/><rect x="254" y="322" width="262" height="26" rx="13"/><rect x="254" y="362" width="262" height="26" rx="13"/><rect x="254" y="402" width="262" height="26" rx="13"/>
     <rect x="212" y="444" width="346" height="240" rx="30"/>
    </g>
-   <path d="M530 446q26 2 26 28v150" fill="none" stroke="#ffe9a0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M530 446q26 2 26 28v150" fill="none" stroke="#ffb21a" stroke-width="4" stroke-linecap="round"/>
+   <g class="gust" fill="none" stroke="#5cc8ff" stroke-width="5" stroke-linecap="round">
+    <path d="M-900 60c300-40 600 50 900 10s300 40 480 10 240-30 380 0 600 40 900-10"/><path d="M-900 190c300 40 600-40 900-10s300-30 460 0 260 40 400 0 600-40 900 10"/>
+    <path d="M-900 290c300-40 600 40 900 10s320 40 470 14 240-40 390-4 600 40 900-10"/><path d="M-900 410c300 40 600-40 900-10s330-34 480-6 250 24 380-10 600-30 900 10"/>
+   </g>
   </svg>
-  <div><h2>A small station that stands out there for you</h2><p>It watches the weather while you watch the target. That's all we're saying about it today.</p></div>
+  <div><h2>A small station that stands out there for you</h2><p>Lets you focus on the target.</p></div>
  </article>
 </section>
 
 <section class="name pad">
- <b aria-hidden="true">sen</b>
+ <b aria-hidden="true"><i>sen</i><em>sen</em></b>
  <p>An old Slovenian word for a dream, a trace or a shadow. We liked all three.</p>
 </section>
 </main>
 
 <footer class="end pad">
+ <svg viewBox="960 60 440 940" aria-hidden="true"><use href="#shape" fill="#e2980a" stroke="#e2980a"/></svg>
  <h2>There's more. Not yet.</h2>
  <p>Come back soon. The shadow won't stay a shadow.</p>
  <small>© SEN. All rights reserved.</small>
@@ -151,20 +190,102 @@ svg{display:block}
 
 <script>
 {
- // Grass: a few thousand blades in four paths. Decorative; the page is complete without it.
- let n = 7; const r = () => (n = n * 16807 % 2147483647) / 2147483647;
- const layers = [['#e6e88a', .5], ['#7f9c34', .5], ['#a9c04a', .55], ['#5d7d2c', .35]];
- document.getElementById('grass').innerHTML = layers.map(([c, o]) => {
-  let d = '';
-  for (let i = 0; i < 650; i++) {
-   const t = Math.sqrt(r()), y = 60 + t * 960, h = 5 + t * 24, x = r() * 1600;
-   d += `M${x | 0} ${y | 0}q${(r() * 4) | 0} ${-h * .6 | 0} ${(2 + r() * 9) | 0} ${-h | 0}`;
+ // Living field: every blade leans with gusts that roll left to right, and is combed the way the visitor's pointer moves.
+ const root = document.documentElement, cv = document.getElementById('grass'), c = cv.getContext('2d');
+ const dot = document.getElementById('dot'), btn = document.getElementById('still');
+ const calm = matchMedia('(prefers-reduced-motion: reduce)');
+ const tones = ['#8b919b', '#1b1e23', '#626974', '#14171a'], R = Math.random;
+ let W, H, S, blades, poppies, seeds, now = 0, last = 0, seen = true, at = null, was = null;
+
+ const place = min => { const t = Math.sqrt(min + R() * (1 - min)); return {x: R() * (W + 40) - 20, y: H * (.05 + t * .98), t, p: R() * 6.3, bx: 0, by: 0, vx: 0, vy: 0}; };
+ function size() {
+  const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.6e6 / (w * h || 1)));  // big screens draw the field slightly softer to stay smooth
+  if (cv.clientWidth === W && cv.clientHeight === H) return;
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+  S = Math.max(.9, Math.min(1.8, H / 900));
+  const n = Math.min(2200, W * H / 420 / S);
+  blades = tones.map(() => [0, 1, 2].map(() => []));
+  for (let i = 0; i < n; i++) { const b = place(0); b.h = (6 + b.t * 25 + R() * 5) * S; blades[i % 4][Math.min(2, b.t * 3 | 0)].push(b); }
+  poppies = Array.from({length: Math.max(8, W / 65 | 0)}, () => { const b = place(.3); b.h = (14 + b.t * 34) * S; return b; }).sort((a, b) => a.y - b.y);
+  seeds = Array.from({length: Math.min(60, 14 + W / 90 | 0)}, () => ({x: R() * W, y: R() * H, v: 60 + R() * 130, p: R() * 6.3, r: (1.5 + R() * 2.5) * S, red: R() < .3, kx: 0, ky: 0}));
+  draw();
+ }
+ // Wind, faded out where the pointer has bent the blade.
+ const lean = b => {
+  const g = Math.max(0, Math.sin(b.x * .0045 + b.y * .003 - now * 1.7)) ** 3;
+  return (.15 + g * 1.15 + .13 * Math.sin(now * 4 + b.p)) * Math.max(0, 1 - Math.hypot(b.bx, b.by));
+ };
+ const tip = (b, l) => { const x = l + b.bx * 1.25; return [b.x + b.h * x, b.y - b.h * (1 - Math.min(.6, x * x * .3) - b.by * (b.by > 0 ? 1.3 : .6))]; };
+ // Bend blades along the pointer's path in its direction of travel, then let each one spring back.
+ function comb(dt) {
+  let mx = 0, my = 0, len = 0;
+  if (at && was) { mx = at.x - was.x; my = at.y - was.y; len = Math.hypot(mx, my); }
+  const ux = len && mx / len, uy = len && my / len, k = Math.min(1, len / 10), a = was;
+  const move = b => {
+   if (k > .05) {
+    const f = Math.max(0, Math.min(len, (b.x - a.x) * ux + (b.y - b.h * .5 - a.y) * uy));
+    const dx = b.x - a.x - ux * f, dy = b.y - b.h * .5 - a.y - uy * f, q = Math.exp(-(dx * dx + dy * dy) / (7000 * S * S)) * k;
+    if (q > .03) { b.bx += (ux - b.bx) * q; b.by += (uy - b.by) * q; b.vx *= 1 - q; b.vy *= 1 - q; }
+   }
+   b.vx += (-7 * b.bx - 2.8 * b.vx) * dt; b.vy += (-7 * b.by - 2.8 * b.vy) * dt; b.bx += b.vx * dt; b.by += b.vy * dt;
+  };
+  blades.forEach(bins => bins.forEach(bin => bin.forEach(move))); poppies.forEach(move);
+  if (k > .05) for (const s of seeds) {
+   const q = Math.exp(-((s.x - at.x) ** 2 + (s.y - at.y) ** 2) / (14000 * S * S)) * k; s.kx += (ux * 420 - s.kx) * q; s.ky += (uy * 420 - s.ky) * q;
   }
-  return `<path d="${d}" stroke="${c}" stroke-opacity="${o}" stroke-width="2.2"/>`;
- }).join('') + Array.from({length: 16}, () => {
-  const y = 560 + r() * 420;
-  return `<circle cx="${r() * 1600 | 0}" cy="${y | 0}" r="${(y / 150).toFixed(1)}" fill="#f4472b"/>`;
- }).join('');
+  was = at;
+ }
+ function draw() {
+  c.clearRect(0, 0, W, H); c.lineCap = 'round';
+  blades.forEach((bins, i) => bins.forEach((bin, k) => {
+   c.strokeStyle = tones[i]; c.globalAlpha = .7; c.lineWidth = (1.2 + k * .6) * S;
+   const plain = new Path2D(), lit = new Path2D();  // blades caught by a gust or the pointer light up in the app's wind cyan
+   for (const b of bin) { const l = lean(b), [x, y] = tip(b, l), p = i % 2 === 0 && (l > .75 || Math.hypot(b.bx, b.by) > .35) ? lit : plain; p.moveTo(b.x, b.y); p.quadraticCurveTo(b.x, b.y - b.h * .6, x, y); }
+   c.stroke(plain); c.strokeStyle = '#5cc8ff'; c.stroke(lit);
+  }));
+  c.globalAlpha = 1;
+  for (const b of poppies) {
+   const [x, y] = tip(b, lean(b) * .7), r = (2 + b.t * 4) * S;
+   c.strokeStyle = '#0a0b0e'; c.lineWidth = 1.6 * S; c.beginPath(); c.moveTo(b.x, b.y); c.quadraticCurveTo(b.x, b.y - b.h * .6, x, y); c.stroke();
+   c.fillStyle = '#ffb21a'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+   c.fillStyle = '#8a5a00'; c.beginPath(); c.arc(x + r * .2, y + r * .2, r * .35, 0, 7); c.fill();
+  }
+  for (const s of seeds) {
+   c.fillStyle = s.red ? '#ffb21a' : '#f3f0e8';
+   c.beginPath(); c.ellipse(s.x, s.y + Math.sin(now * 2 + s.p) * 14, s.r * (s.red ? 1.7 : 1), s.r, now * 3 + s.p, 0, 7); c.fill();
+  }
+ }
+ function frame(ms) {
+  const dt = Math.min(.05, (ms - last) / 1000); last = ms;
+  if (!root.classList.contains('still') && !calm.matches) {
+   now += dt;
+   dot.setAttribute('cy', 372 + Math.sin(now * 1.6) * 26); dot.setAttribute('cx', 410 + Math.sin(now * .8) * 80);
+   if (seen) {
+    comb(dt);
+    for (const s of seeds) {
+     s.x += (s.v + s.kx) * dt; s.y += s.ky * dt; s.kx *= 1 - 1.5 * dt; s.ky *= 1 - 1.5 * dt;
+     if (s.x > W + 10 || s.x < -20 || s.y < -20 || s.y > H + 20) { s.x = -10; s.y = R() * H; s.kx = s.ky = 0; }
+    }
+    draw();
+   }
+  }
+  requestAnimationFrame(frame);
+ }
+ size();
+ new ResizeObserver(size).observe(cv);
+ new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
+ const field = cv.parentElement;
+ field.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); at = {x: e.clientX - b.left, y: e.clientY - b.top}; });
+ for (const t of ['pointerleave', 'pointercancel']) field.addEventListener(t, () => { at = was = null; });
+ requestAnimationFrame(frame);
+
+ if (!calm.matches) {
+  btn.hidden = false;
+  btn.onclick = () => { btn.textContent = root.classList.toggle('still') ? 'Play motion' : 'Pause motion'; };
+  // Lower text slides up as it comes into view; it is only hidden once this script is running.
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('off'); io.unobserve(e.target); } }));
+  document.querySelectorAll('.two div>*,.name>p,.end h2,.end p').forEach(el => { el.classList.add('up', 'off'); io.observe(el); });
+ }
 }
 </script>
 </body>
