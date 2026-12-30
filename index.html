@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEN sneak peek</title>
+<meta name="description" content="SEN is a new app and field kit for precision airgun shooters. This is only its shadow.">
+<meta property="og:title" content="SEN sneak peek">
+<meta property="og:description" content="A new app and field kit for precision airgun shooters. This is only its shadow.">
+<meta name="theme-color" content="#cfd766">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--ink:#16210f;--sun:#cfd766;--shade:#1f2e18;--pale:#eef0c4;--poppy:#f4472b}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--sun);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:112%;font-weight:750;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,76px)}
+h2{font-size:clamp(30px,3.6vw,50px)}
+p{max-width:36em;text-wrap:pretty}
+svg{display:block}
+.pad{padding-inline:max(5vw,20px)}
+
+.hero{position:relative;min-height:max(660px,100svh);overflow:hidden;isolation:isolate}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero header{padding-top:26px;font-size:30px;font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1}
+.hero .say{padding-top:clamp(36px,11vh,130px)}
+.hero h1{max-width:10.5em}
+.hero p{margin-top:20px;font-size:clamp(17px,1.5vw,20px);max-width:25em;font-weight:500}
+#cast{transform-box:view-box;transform-origin:1180px 1000px;animation:sun 26s ease-in-out infinite alternate}
+@keyframes sun{from{transform:skewX(9deg)}to{transform:skewX(25deg)}}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--shade);color:var(--pale)}
+.two article{display:flex;flex-direction:column}
+.two svg{width:100%;height:clamp(340px,44vw,620px)}
+.two div{padding:clamp(26px,3.4vw,52px) max(5vw,20px) clamp(44px,5vw,76px)}
+.two article+article div{padding-left:clamp(20px,3.4vw,52px)}
+.two p{margin-top:14px;max-width:27em}
+.air path{stroke-dasharray:150 60;animation:blow 7s linear infinite}
+@keyframes blow{to{stroke-dashoffset:-420}}
+
+.name{padding-block:clamp(56px,8vw,120px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,100px);align-items:end}
+.name b{font-size:clamp(110px,25vw,370px);font-weight:850;font-stretch:125%;line-height:.72;letter-spacing:-.05em;position:relative;padding-bottom:.02em}
+.name p{font-size:clamp(20px,2.2vw,30px);line-height:1.3;font-weight:500;max-width:17em}
+
+.end{background:var(--poppy);padding-block:clamp(48px,7vw,100px) 28px}
+.end p{margin-top:14px;font-size:19px;font-weight:500}
+.end small{display:block;margin-top:clamp(48px,7vw,96px);font-size:14px;font-weight:500}
+
+@media(max-width:760px){
+ .two,.name{grid-template-columns:minmax(0,1fr)}
+ .two svg{height:92vw}
+ .two div,.two article+article div{padding-inline:20px}
+ .name b{font-size:38vw}
+}
+@media(max-aspect-ratio:1/1){
+ #place{transform-box:view-box;transform-origin:1180px 1000px;transform:translate(225px,0) scale(.5)}
+ #cast{animation-name:sun-tall}
+}
+@keyframes sun-tall{from{transform:skewX(3deg)}to{transform:skewX(14deg)}}
+@media(prefers-reduced-motion:reduce){#cast,.air path{animation:none}#cast{transform:skewX(12deg)}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+ <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dc70"/><stop offset=".55" stop-color="#bccb52"/><stop offset="1" stop-color="#93ae3c"/></linearGradient>
+   <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="0" y1="1000" x2="0" y2="60"><stop offset="0" stop-color="#2f4a22"/><stop offset="1" stop-color="#6b8636"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <g id="place"><g id="cast" fill="url(#s)" stroke="url(#s)" stroke-linecap="round">
+   <path d="M1172 560 1000 1040M1188 560l172 480M1180 560l26 480" stroke-width="20" fill="none"/>
+   <path d="M1168 420h24v160h-24zM1150 545h60v44h-60z" stroke="none"/>
+   <rect x="1096" y="322" width="168" height="112" rx="16" stroke="none"/>
+   <path d="M1118 302h124M1118 278h124M1118 254h124M1118 230h124" stroke-width="17"/>
+   <path d="M1150 222h60v100h-60z" stroke="none"/>
+   <path d="M1128 200h104M1128 112h104" stroke-width="22"/>
+   <path d="M1136 112v88M1165 112v88M1195 112v88M1224 112v88" stroke-width="9"/>
+  </g></g>
+  <g id="grass" fill="none" stroke-linecap="round"></g>
+ </svg>
+ <header class="pad">SEN</header>
+ <div class="say pad">
+  <h1>Something new is standing in the wind.</h1>
+  <p>SEN is an app and field kit for precision airgun shooters. For now, you only get to see its shadow.</p>
+ </div>
+</section>
+
+<main>
+<section class="two">
+ <article>
+  <svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A phone lying in grass, its screen showing only lines of moving air">
+   <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fab3b"/><stop offset="1" stop-color="#5f7f31"/></linearGradient>
+    <clipPath id="c"><rect x="252" y="82" width="296" height="640" rx="34"/></clipPath>
+   </defs>
+   <rect width="800" height="620" fill="url(#a)"/>
+   <g transform="rotate(14 400 380)">
+    <path d="M240 118 60 330v500h460l40-60z" fill="#34502a"/>
+    <rect x="238" y="68" width="324" height="668" rx="48" fill="#0f160b"/>
+    <path d="M286 69.5h228a46 46 0 0 1 46 46V640" fill="none" stroke="#e9ee9a" stroke-width="3"/>
+    <rect x="252" y="82" width="296" height="640" rx="34" fill="#1d2a17"/>
+    <g class="air" clip-path="url(#c)" fill="none" stroke-width="5" stroke-linecap="round">
+     <path stroke="#5d7a3a" d="M230 170c90-40 150 40 340-10"/><path stroke="#8fab3b" d="M230 225c100-30 150 50 340 0"/>
+     <path stroke="#cfd766" d="M230 280c110-20 140 60 340 14"/><path stroke="#eef0c4" d="M230 335c110-10 140 64 340 26"/>
+     <path stroke="#cfd766" d="M230 390c110 0 150 60 340 36"/><path stroke="#8fab3b" d="M230 445c110 10 150 50 340 44"/>
+     <path stroke="#5d7a3a" d="M230 500c110 20 150 40 340 50"/>
+    </g>
+    <circle cx="430" cy="372" r="13" fill="#f4472b"/>
+   </g>
+  </svg>
+  <div><h2>An app you'll want in your pocket</h2><p>Made for the range, in real weather, with one hand free. We'll show you the screen when it's ready.</p></div>
+ </article>
+ <article>
+  <svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The top of a small weather station in silhouette against a low sun">
+   <defs>
+    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#f58a4b"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10180b"/><stop offset="1" stop-color="#2b3d20"/></linearGradient>
+   </defs>
+   <rect width="800" height="620" fill="url(#k)"/>
+   <circle cx="610" cy="330" r="120" fill="#fff0b0"/>
+   <path d="M0 470c160-70 280-60 420-20s260 20 380-30v200H0z" fill="#c9683a"/>
+   <path d="M0 540c180-50 330-20 480 0s220 0 320-26v106H0z" fill="#5a4a26"/>
+   <g fill="url(#m)">
+    <rect x="270" y="92" width="230" height="34" rx="15"/>
+    <path d="M290 120h15v112h-15zM344 120h15v112h-15zM411 120h15v112h-15zM465 120h15v112h-15z"/>
+    <rect x="262" y="226" width="246" height="38" rx="15"/>
+    <rect x="335" y="260" width="100" height="190"/>
+    <rect x="254" y="282" width="262" height="26" rx="13"/><rect x="254" y="322" width="262" height="26" rx="13"/><rect x="254" y="362" width="262" height="26" rx="13"/><rect x="254" y="402" width="262" height="26" rx="13"/>
+    <rect x="212" y="444" width="346" height="240" rx="30"/>
+   </g>
+   <path d="M530 446q26 2 26 28v150" fill="none" stroke="#ffe9a0" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div><h2>A small station that stands out there for you</h2><p>It watches the weather while you watch the target. That's all we're saying about it today.</p></div>
+ </article>
+</section>
+
+<section class="name pad">
+ <b aria-hidden="true">sen</b>
+ <p>An old Slovenian word for a dream, a trace or a shadow. We liked all three.</p>
+</section>
+</main>
+
+<footer class="end pad">
+ <h2>There's more. Not yet.</h2>
+ <p>Come back soon. The shadow won't stay a shadow.</p>
+ <small>© SEN. All rights reserved.</small>
+</footer>
+
+<script>
+{
+ // Grass: a few thousand blades in four paths. Decorative; the page is complete without it.
+ let n = 7; const r = () => (n = n * 16807 % 2147483647) / 2147483647;
+ const layers = [['#e6e88a', .5], ['#7f9c34', .5], ['#a9c04a', .55], ['#5d7d2c', .35]];
+ document.getElementById('grass').innerHTML = layers.map(([c, o]) => {
+  let d = '';
+  for (let i = 0; i < 650; i++) {
+   const t = Math.sqrt(r()), y = 60 + t * 960, h = 5 + t * 24, x = r() * 1600;
+   d += `M${x | 0} ${y | 0}q${(r() * 4) | 0} ${-h * .6 | 0} ${(2 + r() * 9) | 0} ${-h | 0}`;
+  }
+  return `<path d="${d}" stroke="${c}" stroke-opacity="${o}" stroke-width="2.2"/>`;
+ }).join('') + Array.from({length: 16}, () => {
+  const y = 560 + r() * 420;
+  return `<circle cx="${r() * 1600 | 0}" cy="${y | 0}" r="${(y / 150).toFixed(1)}" fill="#f4472b"/>`;
+ }).join('');
+}
+</script>
+</body>
+</html>
